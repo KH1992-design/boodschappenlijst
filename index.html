@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="nl-BE">
+<head>
+<meta charset="utf-8">
+<title>Boodschappen</title>
+<meta name="claude:search" content="Gedeelde boodschappenlijst voor het gezin, gemaakt voor Android-smartphones. Iedereen voegt producten toe, wie naar de winkel gaat vinkt ze af en ze verdwijnen met een knop om dat ongedaan te maken. Vaak gekochte producten staan als snelknoppen bovenaan, en een tweede tabblad toont alle producten van meest naar minst gekocht met een bolletje om ze terug op de lijst te zetten. Roze kop met lichtroze accent, ook als donker thema.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#d63384">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#1a0c14);--surf:light-dark(#fdf1f6,#28141f);--line:light-dark(#f4dbe6,#3d2231);
+--ink:light-dark(#2b1320,#f8eaf1);--mute:light-dark(#86677a,#c09aae);
+--head:light-dark(#d63384,#a01e5e);--headink:#ffffff;--acc:#ffb8d6;--accink:#4a0d2a;--ok:light-dark(#1f8a5a,#4fcf8e);--bad:light-dark(#c62828,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Figtree,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:var(--head);color:var(--headink);padding:calc(env(safe-area-inset-top) + 14px) 16px 14px;box-shadow:0 6px 18px -12px #0008}
+.top{display:flex;align-items:center;gap:12px;max-width:640px;margin:0 auto}
+.top h1{margin:0;font-size:32px;line-height:1.05;font-weight:800;letter-spacing:-.01em;flex:1}
+.top small{display:block;font-size:14px;font-weight:500;opacity:.75;margin-top:4px;letter-spacing:0}
+.demo{font-size:12px;font-weight:700;background:#ffffff22;border:1px solid #ffffff44;border-radius:99px;padding:3px 9px;vertical-align:middle}
+.ib{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex:none}
+.ib:active{background:#ffffff1a}
+.ib svg{width:24px;height:24px}
+form.add{display:flex;gap:8px;max-width:640px;margin:14px auto 0;position:relative}
+form.add input{flex:1;height:52px;border-radius:16px;border:0;background:#ffffff;color:#2b1320;padding:0 16px;font-size:17px;outline:none}
+form.add input::placeholder{color:#8a6b7c}
+form.add input:focus{box-shadow:0 0 0 3px var(--acc)}
+.go{width:52px;height:52px;border-radius:16px;background:var(--acc);color:var(--accink);display:grid;place-items:center;flex:none;transition:transform .12s}
+.go:active{transform:scale(.92)}
+.go svg{width:26px;height:26px}
+#sug{position:absolute;left:0;right:60px;top:58px;background:var(--bg);color:var(--ink);border-radius:16px;box-shadow:0 14px 34px -10px #0007;overflow:hidden;display:none;z-index:6}
+#sug.on{display:block}
+#sug button{display:flex;justify-content:space-between;width:100%;text-align:left;padding:13px 16px;border-bottom:1px solid var(--line);font-size:17px}
+#sug button:last-child{border:0}
+#sug button span{color:var(--mute);font-size:14px}
+#sug button:active{background:var(--surf)}
+</style>
+<header>
+  <div class="top">
+    <h1>Boodschappen <small id="sub">Lijst laden…</small></h1>
+    <button class="ib" id="openSet" aria-label="Instellingen">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+    </button>
+  </div>
+  <form class="add" id="addForm" autocomplete="off">
+    <input id="inp" enterkeyhint="done" placeholder="Wat is er nodig?" aria-label="Product toevoegen" autocapitalize="sentences">
+    <button class="go" aria-label="Toevoegen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+    <div id="sug" role="listbox" aria-label="Suggesties"></div>
+  </form>
+  <form class="add" id="findForm" autocomplete="off" hidden>
+    <input id="find" type="search" enterkeyhint="search" placeholder="Zoek een product" aria-label="Zoek een product">
+  </form>
+</header>
+
+<style>
+main{max-width:640px;margin:0 auto;padding:0 0 calc(160px + env(safe-area-inset-bottom))}
+.freq{padding:16px 0 6px}
+.freq h2{font-size:14px;font-weight:700;color:var(--mute);margin:0 16px 10px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:0 16px 6px;scrollbar-width:none;scroll-snap-type:x proximity}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;height:44px;padding:0 16px 0 12px;border-radius:99px;background:var(--surf);border:1px solid var(--line);font-weight:600;display:flex;align-items:center;gap:6px;scroll-snap-align:start;transition:transform .15s,background .15s,opacity .25s}
+.chip svg{width:18px;height:18px;color:var(--head)}
+:root[data-theme=dark] .chip svg{color:var(--acc)}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .chip svg{color:var(--acc)}}
+.chip:active{transform:scale(.94)}
+.chip.pop{background:var(--acc);color:var(--accink);border-color:var(--acc);opacity:0}
+.hint{margin:4px 16px 0;color:var(--mute);font-size:14px}
+</style>
+<main id="listView">
+  <section class="freq" id="freq" hidden>
+    <h2>Vaak gekocht · tik om toe te voegen</h2>
+    <div class="chips" id="chips"></div>
+  </section>
+
+<style>
+ul#list{list-style:none;margin:0;padding:0}
+.lh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 16px 4px}
+.lh h2{margin:0;font-size:14px;font-weight:700;color:var(--mute)}
+.all{height:44px;padding:0 16px 0 12px;border-radius:99px;background:var(--head);color:var(--headink);font-weight:700;font-size:15px;display:flex;align-items:center;gap:6px;transition:transform .12s}
+.all:active{transform:scale(.95)}
+.all svg{width:20px;height:20px}
+.it{display:flex;align-items:center;gap:4px;padding:0 8px 0 6px;min-height:64px;border-bottom:1px solid var(--line);background:var(--bg);transition:opacity .3s,transform .3s,max-height .3s .15s,min-height .3s .15s;max-height:200px;overflow:hidden}
+.it.new{animation:in .35s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(-8px)}}
+.it.flash{animation:fl .9s}
+@keyframes fl{30%{background:color-mix(in srgb,var(--acc) 30%,var(--bg))}}
+.chk{width:56px;height:56px;display:grid;place-items:center;flex:none}
+.chk i{width:30px;height:30px;border-radius:50%;border:2.5px solid color-mix(in srgb,var(--ink) 35%,transparent);display:grid;place-items:center;transition:background .2s,border-color .2s,transform .2s}
+.chk svg{width:18px;height:18px;color:#fff;opacity:0;transform:scale(.4);transition:.2s}
+.chk:active i{transform:scale(.88)}
+.body{flex:1;text-align:left;padding:10px 6px;display:flex;flex-direction:column;align-self:stretch;justify-content:center}
+.nm{font-size:18px;font-weight:600;line-height:1.25;overflow-wrap:anywhere;transition:color .2s}
+.nt{font-size:14px;color:var(--mute);overflow-wrap:anywhere}
+.stp{flex:none;display:flex;align-items:center;margin-right:2px}
+.stp button{width:44px;height:44px;display:grid;place-items:center}
+.stp button i{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--surf);border:1.5px solid var(--line);font-style:normal;font-size:20px;font-weight:700;line-height:1;transition:transform .1s}
+.stp button:active i{transform:scale(.88)}
+.stp button:disabled i{opacity:.35}
+.qty{min-width:26px;text-align:center;font-weight:800;font-size:17px}
+.qty.more{background:color-mix(in srgb,var(--acc) 40%,var(--bg));border-radius:8px;padding:2px 4px}
+.it.done .stp,.it.done .rm{visibility:hidden}
+.rm{flex:none;width:40px;height:44px;display:grid;place-items:center;color:var(--mute);margin-right:-4px}
+.rm svg{width:20px;height:20px}
+.rm:active{color:var(--bad)}
+.stp button{width:40px}
+.it.done .chk i{background:var(--ok);border-color:var(--ok)}
+.it.done .chk svg{opacity:1;transform:none}
+.it.done .nm{text-decoration:line-through;color:var(--mute)}
+.it.done{opacity:.55}
+.it.out{opacity:0;transform:translateX(30px);max-height:0;min-height:0;border-width:0}
+.empty{text-align:center;padding:48px 24px;color:var(--mute)}
+.empty svg{width:120px;height:120px;color:var(--line);margin-bottom:8px}
+.empty b{display:block;color:var(--ink);font-size:20px;margin-bottom:4px}
+</style>
+  <div class="lh" id="lh" hidden><h2>Op de lijst</h2><button class="all" id="checkAll"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Alles afvinken</button></div>
+  <ul id="list" aria-label="Boodschappenlijst"></ul>
+  <div class="empty" id="empty" hidden>
+    <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 22h12l8 38h44l8-28H25"/><circle cx="38" cy="76" r="5" fill="currentColor"/><circle cx="68" cy="76" r="5" fill="currentColor"/></svg>
+    <b>Alles in huis</b>
+    Typ hierboven wat er op is, of tik op een product dat je vaak koopt.
+  </div>
+</main>
+
+<style>
+#prodView{max-width:640px;margin:0 auto;padding:0 0 calc(160px + env(safe-area-inset-bottom))}
+.ph{margin:16px 16px 6px;font-size:14px;font-weight:700;color:var(--mute)}
+#plist{list-style:none;margin:0;padding:0}
+.pr{display:flex;align-items:center;gap:4px;padding:0 14px 0 6px;min-height:64px;border-bottom:1px solid var(--line)}
+.pr button.tg{display:flex;align-items:center;flex:1;gap:4px;text-align:left;align-self:stretch}
+.pr .chk{pointer-events:none}
+.pr.on .chk i{background:var(--head);border-color:var(--head)}
+:root[data-theme=dark] .pr.on .chk i{background:var(--acc);border-color:var(--acc)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .pr.on .chk i{background:var(--acc);border-color:var(--acc)}}
+.pr.on .chk svg{opacity:1;transform:none}
+:root[data-theme=dark] .pr.on .chk svg{color:var(--accink)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .pr.on .chk svg{color:var(--accink)}}
+.pr .tx{flex:1;padding:10px 6px;display:flex;flex-direction:column}
+.pr .tx b{font-size:18px;font-weight:600;line-height:1.25;overflow-wrap:anywhere}
+.pr .tx small{font-size:14px;color:var(--mute)}
+.pr .rank{flex:none;min-width:52px;text-align:right}
+.pr .rank b{display:block;font-size:18px;font-weight:800;line-height:1.1}
+.pr .rank small{font-size:12px;color:var(--mute)}
+.bar{display:block;height:4px;border-radius:4px;background:var(--line);margin-top:5px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc)}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+nav.tabs button{flex:1;max-width:220px;height:60px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px;font-weight:700;color:var(--mute);position:relative}
+nav.tabs svg{width:26px;height:26px;padding:2px 14px;box-sizing:content-box;border-radius:99px;transition:background .2s}
+nav.tabs button[aria-selected=true]{color:var(--ink)}
+nav.tabs button[aria-selected=true] svg{background:color-mix(in srgb,var(--acc) 45%,transparent)}
+nav.tabs .badge{position:absolute;top:4px;left:calc(50% + 12px);min-width:20px;height:20px;border-radius:10px;background:var(--head);color:#fff;font-size:12px;line-height:20px;padding:0 6px}
+#snack{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto;background:#2b1320;color:#fff;border-radius:16px;padding:6px 6px 6px 18px;display:flex;align-items:center;gap:10px;box-shadow:0 12px 30px -8px #0009;transform:translateY(calc(100% + 140px));transition:transform .25s;z-index:20}
+:root[data-theme=dark] #snack{background:#4a2238}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #snack{background:#4a2238}}
+#snack.on{transform:none}
+#snack span{flex:1;font-weight:500;padding:10px 0}
+#snack button{height:44px;padding:0 14px;border-radius:12px;color:var(--acc);font-weight:800}
+#snack button:active{background:#ffffff14}
+.scrim{position:fixed;inset:0;background:#0008;opacity:0;pointer-events:none;transition:opacity .25s;z-index:30}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-width:640px;margin:0 auto;background:var(--bg);border-radius:24px 24px 0 0;padding:10px 20px calc(20px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .28s cubic-bezier(.2,.8,.2,1);z-index:31;max-height:88vh;overflow-y:auto}
+.sheet.on{transform:none}
+.grab{width:40px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 12px}
+.sheet h3{margin:0 0 16px;font-size:24px;line-height:1.1}
+.sheet h4{margin:22px 0 8px;font-size:14px;color:var(--mute)}
+label.f{display:block;font-size:14px;font-weight:600;color:var(--mute);margin:14px 0 6px}
+.sheet input{width:100%;height:50px;border-radius:14px;border:1.5px solid var(--line);background:var(--surf);padding:0 14px;font-size:17px}
+.sheet input:focus{outline:none;border-color:var(--acc)}
+.step{display:flex;align-items:center;gap:10px}
+.step button{width:50px;height:50px;border-radius:14px;background:var(--surf);border:1.5px solid var(--line);font-size:24px;font-weight:700}
+.step output{min-width:48px;text-align:center;font-size:22px;font-weight:800}
+.row{display:flex;gap:10px;margin-top:24px}
+.btn{height:52px;border-radius:16px;padding:0 18px;font-weight:700;flex:1}
+.btn.pri{background:var(--head);color:var(--headink)}
+.btn.sec{background:var(--surf);border:1.5px solid var(--line)}
+.btn.del{color:var(--bad);flex:none}
+.status{display:flex;align-items:flex-start;gap:10px;background:var(--surf);border-radius:16px;padding:14px 16px;font-size:15px}
+.dot{width:10px;height:10px;margin-top:6px;border-radius:50%;background:var(--mute);flex:none}
+.dot.on{background:var(--ok)}
+.code{font-size:26px;font-weight:800;letter-spacing:.06em;margin:2px 0 8px}
+.mini{font-size:14px;color:var(--mute)}
+.hl{list-style:none;margin:0;padding:0}
+.hl li{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
+.hl li span{flex:1}
+.hl li em{font-style:normal;color:var(--mute);font-size:14px}
+.hl li button{width:44px;height:44px;border-radius:12px;color:var(--mute);font-size:22px}
+</style>
+<section id="prodView" hidden aria-label="Alle producten">
+  <div class="ph" id="pHead"></div>
+  <ul id="plist"></ul>
+  <div class="empty" id="pEmpty" hidden><b>Nog geen producten</b>Alles wat je op de lijst zet, komt hier terecht.</div>
+</section>
+
+<nav class="tabs" role="tablist">
+  <button role="tab" id="tabList" aria-selected="true" aria-controls="listView"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01" stroke-width="3"/></svg>Lijst<span class="badge" id="badge" hidden></span></button>
+  <button role="tab" id="tabProd" aria-selected="false" aria-controls="prodView"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h4l2.5 10h9L21 9H8.2"/><circle cx="10" cy="20.5" r="1.2" fill="currentColor"/><circle cx="18" cy="20.5" r="1.2" fill="currentColor"/></svg>Alle producten</button>
+</nav>
+
+<div id="snack" role="status" aria-live="polite"><span id="snackTxt"></span><button id="snackBtn" hidden></button></div>
+
+<div class="scrim" id="scrim"></div>
+
+<div class="sheet" id="editSheet" role="dialog" aria-modal="true" aria-labelledby="editTitle">
+  <div class="grab"></div>
+  <h3 id="editTitle">Product aanpassen</h3>
+  <label class="f" for="eName">Naam</label>
+  <input id="eName" autocapitalize="sentences">
+  <label class="f">Hoeveelheid</label>
+  <div class="step"><button id="eMin" aria-label="Minder">−</button><output id="eQty">1</output><button id="ePlus" aria-label="Meer">+</button></div>
+  <label class="f" for="eNote">Notitie</label>
+  <input id="eNote" placeholder="bv. halfvolle, merk, grote verpakking">
+  <div class="row"><button class="btn del" id="eDel">Verwijderen</button><button class="btn pri" id="eSave">Opslaan</button></div>
+</div>
+
+<div class="sheet" id="setSheet" role="dialog" aria-modal="true" aria-labelledby="setTitle">
+  <div class="grab"></div>
+  <h3 id="setTitle">Instellingen</h3>
+  <div class="status"><i class="dot" id="sDot"></i><div id="sTxt"></div></div>
+  <h4>Gezinscode</h4>
+  <div class="code" id="sCode"></div>
+  <div class="mini">Wie deze link opent, ziet en bewerkt dezelfde lijst.</div>
+  <div class="row" style="margin-top:12px"><button class="btn pri" id="sShare">Link delen met gezin</button></div>
+  <label class="f" for="sOther">Andere gezinscode gebruiken</label>
+  <div class="step"><input id="sOther" placeholder="Code" autocapitalize="characters" style="flex:1;width:auto"><button class="btn sec" id="sJoin" style="flex:none;width:auto;font-size:16px;padding:0 18px">Gebruik</button></div>
+  <h4>Vaak gekocht beheren</h4>
+  <div class="mini" id="hEmpty">Nog niets gekocht. Afgevinkte producten komen hier.</div>
+  <ul class="hl" id="hList"></ul>
+  <h4>Lijst</h4>
+  <div class="row" style="margin-top:0"><button class="btn sec" id="sClear">Hele lijst leegmaken</button></div>
+  <div class="row"><button class="btn pri" id="sClose">Klaar</button></div>
+</div>
+
+<script src="config.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const CHECK_MS = 3500;
+const LS = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+const norm = s => s.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, ' ');
+const keyOf = s => norm(s).replace(/[.#$\[\]\/]/g, '_') || '_';
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const CHECK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const PLUS_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M12 6v12M6 12h12"/></svg>';
+
+let items = {}, hist = {}, store = null, loaded = false, online = false;
+const pending = new Map();
+
+/* ---------- Opslag: lokaal (demo) ---------- */
+function localStore() {
+  let data = LS.get('bs-demo', null);
+  if (!data) {
+    const t = Date.now(), d = 864e5;
+    data = { items: {}, history: {} };
+    [['Melk', 2, ''], ['Afwasmiddel', 1, 'citroen'], ['Tomaten', 1, 'trostomaten'], ['Bananen', 1, '']]
+      .forEach(([n, q, no], i) => data.items[uid() + i] = { name: n, qty: q, note: no, created: t - i * 6e5 });
+    [['Melk', 14], ['Brood', 12], ['Eieren', 9], ['Bananen', 8], ['Kaas', 6], ['Yoghurt', 5], ['Koffie', 4], ['Tomaten', 4], ['Wc-papier', 3], ['Appels', 3], ['Boter', 2], ['Afwasmiddel', 2], ['Pasta', 1], ['Rijst', 1], ['Batterijen AA', 0]]
+      .forEach(([n, c], i) => data.history[keyOf(n)] = { name: n, count: c, last: t - i * d });
+  }
+  const L = { items: [], history: [] };
+  const save = () => { LS.set('bs-demo', data); L.items.forEach(f => f({ ...data.items })); L.history.forEach(f => f({ ...data.history })); };
+  return {
+    mode: 'demo',
+    onItems(f) { L.items.push(f); f({ ...data.items }); },
+    onHistory(f) { L.history.push(f); f({ ...data.history }); },
+    onConn(f) { f(false); },
+    add(id, it) { data.items[id] = it; save(); },
+    update(id, p) { if (data.items[id]) { data.items[id] = { ...data.items[id], ...p }; save(); } },
+    remove(id) { delete data.items[id]; save(); },
+    clear() { data.items = {}; save(); },
+    bump(k, name, dlt) { const h = { ...(data.history[k] || { name, count: 0, last: 0 }) }; h.count = Math.max(0, (h.count || 0) + dlt); h.name = name; if (dlt > 0) h.last = Date.now(); data.history[k] = h; save(); },
+    touch(k, name) { if (!data.history[k]) { data.history[k] = { name, count: 0, last: Date.now() }; save(); } },
+    forget(k) { delete data.history[k]; save(); }
+  };
+}
+
+/* ---------- Opslag: Firebase (gedeeld) ---------- */
+function fbStore(code) {
+  firebase.initializeApp(window.FIREBASE_CONFIG);
+  const db = firebase.database();
+  const root = db.ref('gezinnen/' + code);
+  const fail = e => toast('Geen toegang tot de database. Controleer de regels in Firebase.');
+  return {
+    mode: 'sync',
+    onItems(f) { root.child('items').on('value', s => f(s.val() || {}), fail); },
+    onHistory(f) { root.child('history').on('value', s => f(s.val() || {}), fail); },
+    onConn(f) { db.ref('.info/connected').on('value', s => f(s.val() === true)); },
+    add(id, it) { root.child('items/' + id).set(it); },
+    update(id, p) { root.child('items/' + id).update(p); },
+    remove(id) { root.child('items/' + id).remove(); },
+    clear() { root.child('items').remove(); },
+    bump(k, name, dlt) {
+      root.child('history/' + k).transaction(h => {
+        h = h || { name, count: 0, last: 0 };
+        h.count = Math.max(0, (h.count || 0) + dlt); h.name = name;
+        if (dlt > 0) h.last = Date.now();
+        return h;
+      });
+    },
+    touch(k, name) { root.child('history/' + k).transaction(h => h || { name, count: 0, last: Date.now() }); },
+    forget(k) { root.child('history/' + k).remove(); }
+  };
+}
+
+const loadScript = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+
+/* ---------- Gezinscode ---------- */
+function newCode() {
+  const a = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let c = '';
+  const r = crypto.getRandomValues(new Uint32Array(10));
+  for (const n of r) c += a[n % a.length];
+  return c;
+}
+let code = '';
+try {
+  const q = new URLSearchParams(location.search).get('g');
+  if (q && /^[A-Z0-9]{6,20}$/i.test(q)) { code = q.toUpperCase(); LS.set('bs-code', code); history.replaceState(null, '', location.pathname); }
+} catch (e) {}
+code = code || LS.get('bs-code', '') || newCode();
+LS.set('bs-code', code);
+
+/* ---------- Weergave ---------- */
+const list = $('#list'), rows = new Map();
+
+function activeKeys() { const s = new Set(); for (const id in items) if (!items[id].checked) s.add(keyOf(items[id].name)); return s; }
+
+function render() {
+  const ids = Object.keys(items).sort((a, b) => (items[b].created || 0) - (items[a].created || 0));
+  const open = ids.filter(id => !items[id].checked).length;
+  $('#sub').innerHTML = (open === 0 ? 'Niets nodig' : open === 1 ? '1 product nodig' : open + ' producten nodig')
+    + (store && store.mode === 'demo' ? ' &nbsp;<span class="demo">Demo</span>' : '');
+  for (const [id, li] of rows) if (!items[id]) { rows.delete(id); li.classList.add('out'); setTimeout(() => li.remove(), 450); }
+  const first = !loaded; loaded = true;
+  let prev = null;
+  for (const id of ids) {
+    const it = items[id];
+    let li = rows.get(id);
+    if (!li) {
+      li = document.createElement('li');
+      li.className = 'it' + (first ? '' : ' new');
+      li.dataset.id = id;
+      li.innerHTML = '<button class="chk" aria-label="Afvinken"><i>' + CHECK_SVG + '</i></button><button class="body"><span class="nm"></span><span class="nt"></span></button><span class="stp"><button class="mn" aria-label="Minder"><i>−</i></button><span class="qty"></span><button class="pl" aria-label="Meer"><i>+</i></button></span><button class="rm" aria-label="Schrappen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
+      rows.set(id, li);
+    }
+    li.classList.toggle('done', !!it.checked);
+    li.querySelector('.chk').setAttribute('aria-label', (it.checked ? 'Niet meer afvinken: ' : 'Afvinken: ') + it.name);
+    li.querySelector('.nm').textContent = it.name;
+    const nt = li.querySelector('.nt'); nt.textContent = it.note || ''; nt.hidden = !it.note;
+    const q = it.qty || 1, qt = li.querySelector('.qty');
+    qt.textContent = q; qt.classList.toggle('more', q > 1);
+    li.querySelector('.mn').disabled = q <= 1; li.querySelector('.pl').disabled = q >= 99;
+    li.querySelector('.mn').setAttribute('aria-label', 'Eén ' + it.name + ' minder');
+    li.querySelector('.pl').setAttribute('aria-label', 'Eén ' + it.name + ' meer');
+    li.querySelector('.rm').setAttribute('aria-label', it.name + ' schrappen');
+    const want = prev ? prev.nextSibling : list.firstChild;
+    if (want !== li) list.insertBefore(li, want);
+    prev = li;
+  }
+  $('#empty').hidden = ids.length > 0;
+  $('#lh').hidden = open === 0;
+  renderChips();
+}
+
+function freqList() {
+  const act = activeKeys();
+  return Object.entries(hist).filter(([k, h]) => h && h.count > 0 && !act.has(k))
+    .sort((a, b) => b[1].count - a[1].count || (b[1].last || 0) - (a[1].last || 0)).slice(0, 16);
+}
+
+let tab = 'list';
+const ago = t => {
+  if (!t) return '';
+  const d = Math.floor((Date.now() - t) / 864e5);
+  return d <= 0 ? 'vandaag' : d === 1 ? 'gisteren' : d < 7 ? d + ' dagen geleden' : d < 14 ? 'vorige week' : d < 60 ? Math.round(d / 7) + ' weken geleden' : Math.round(d / 30) + ' maanden geleden';
+};
+function renderProd() {
+  if (tab !== 'prod') return;
+  const act = activeKeys(), q = norm($('#find').value || '');
+  const all = Object.entries(hist).filter(([k, h]) => h && h.name)
+    .sort((a, b) => (b[1].count || 0) - (a[1].count || 0) || (b[1].last || 0) - (a[1].last || 0) || a[1].name.localeCompare(b[1].name, 'nl'));
+  const max = Math.max(1, ...all.map(([k, h]) => h.count || 0));
+  const shown = q ? all.filter(([k, h]) => norm(h.name).includes(q)) : all;
+  const onList = all.filter(([k]) => act.has(k)).length;
+  $('#pHead').textContent = all.length ? (q ? shown.length + ' van ' + all.length + ' producten' : all.length + ' producten, meest gekocht eerst') + (onList ? ' · ' + onList + ' op de lijst' : '') : '';
+  $('#pEmpty').hidden = all.length > 0;
+  $('#plist').innerHTML = shown.map(([k, h]) => {
+    const on = act.has(k), c = h.count || 0;
+    return '<li class="pr' + (on ? ' on' : '') + '"><button class="tg" data-k="' + esc(k) + '" aria-pressed="' + on + '" aria-label="' + esc(h.name) + (on ? ' staat op de lijst, tik om te verwijderen' : ', tik om op de lijst te zetten') + '">'
+      + '<span class="chk"><i>' + CHECK_SVG + '</i></span>'
+      + '<span class="tx"><b>' + esc(h.name) + '</b><small>' + (on ? 'Op de lijst' : c ? 'Laatst gekocht ' + ago(h.last) : 'Nog nooit gekocht') + '</small></span>'
+      + '<span class="rank"><b>' + c + '×</b><small>gekocht</small><span class="bar"><i style="width:' + Math.round(c / max * 100) + '%"></i></span></span>'
+      + '</button></li>';
+  }).join('') + (q && !shown.length ? '<li class="empty" style="padding:32px 16px">Niets gevonden. <button class="btn sec" id="pAdd" style="margin-top:12px;width:100%">“' + esc(cap($('#find').value.trim())) + '” op de lijst zetten</button></li>' : '');
+}
+$('#plist').addEventListener('click', e => {
+  if (e.target.id === 'pAdd') { const p = parse($('#find').value); addItem(p.name, p.qty); $('#find').value = ''; renderProd(); toast(p.name + ' staat op de lijst'); return; }
+  const b = e.target.closest('.tg'); if (!b) return;
+  const k = b.dataset.k, h = hist[k]; if (!h) return;
+  const id = Object.keys(items).find(i => !items[i].checked && keyOf(items[i].name) === k);
+  if (navigator.vibrate) try { navigator.vibrate(10); } catch (er) {}
+  if (id) { const copy = { ...items[id] }; store.remove(id); toast(h.name + ' van de lijst gehaald', 'Ongedaan maken', () => store.add(id, copy)); }
+  else { addItem(h.name, 1); toast(h.name + ' staat op de lijst'); }
+});
+$('#find').addEventListener('input', renderProd);
+$('#findForm').addEventListener('submit', e => { e.preventDefault(); $('#find').blur(); });
+function setTab(t) {
+  tab = t;
+  $('#tabList').setAttribute('aria-selected', t === 'list');
+  $('#tabProd').setAttribute('aria-selected', t === 'prod');
+  $('#listView').hidden = t !== 'list'; $('#prodView').hidden = t !== 'prod';
+  $('#addForm').hidden = t !== 'list'; $('#findForm').hidden = t !== 'prod';
+  sug.classList.remove('on');
+  if (t === 'prod') { $('#find').value = ''; renderProd(); }
+  window.scrollTo(0, 0);
+}
+$('#tabList').addEventListener('click', () => setTab('list'));
+$('#tabProd').addEventListener('click', () => setTab('prod'));
+
+function renderChips() {
+  const f = freqList();
+  $('#freq').hidden = f.length === 0;
+  $('#chips').innerHTML = f.map(([k, h]) => '<button class="chip" data-k="' + esc(k) + '">' + PLUS_SVG + esc(h.name) + '</button>').join('');
+  if ($('#setSheet').classList.contains('on')) renderHist();
+  const n = Object.keys(items).filter(id => !items[id].checked).length;
+  $('#badge').textContent = n; $('#badge').hidden = n === 0;
+  renderProd();
+}
+
+/* ---------- Acties ---------- */
+function parse(raw) {
+  let s = raw.trim().replace(/\s+/g, ' '), qty = 1, m;
+  if ((m = s.match(/^(\d{1,2})\s*[x×]?\s+(.+)$/i))) { qty = +m[1]; s = m[2]; }
+  else if ((m = s.match(/^(.+?)\s+[x×]?\s*(\d{1,2})\s*[x×]?$/i))) { qty = +m[2]; s = m[1]; }
+  return { name: cap(s.trim()), qty: Math.max(1, Math.min(99, qty)) };
+}
+
+function addItem(name, qty = 1) {
+  if (!name) return;
+  const k = keyOf(name);
+  const exist = Object.keys(items).find(id => !items[id].checked && keyOf(items[id].name) === k);
+  if (exist) {
+    const li = rows.get(exist);
+    if (li) { li.classList.remove('flash'); void li.offsetWidth; li.classList.add('flash'); li.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+    toast(items[exist].name + ' staat al op de lijst', 'Nog ' + qty + ' erbij', () => store.update(exist, { qty: Math.min(99, (items[exist].qty || 1) + qty) }));
+    return;
+  }
+  const h = hist[k];
+  store.add(uid(), { name: h ? h.name : name, qty, note: '', created: Date.now() });
+  store.touch(k, h ? h.name : name);
+}
+
+let snackIds = [], snackTimer = 0, snackAct = null;
+function toast(msg, btn, act) {
+  clearTimeout(snackTimer);
+  snackIds = [];
+  $('#snackTxt').textContent = msg;
+  const b = $('#snackBtn'); b.hidden = !btn; b.textContent = btn || ''; snackAct = act || null;
+  $('#snack').classList.add('on');
+  snackTimer = setTimeout(hideSnack, btn ? 5000 : 2800);
+}
+function hideSnack() { $('#snack').classList.remove('on'); snackIds = []; snackAct = null; }
+
+function mark(id) {
+  const it = items[id]; if (!it || it.checked) return;
+  store.update(id, { checked: true, checkedAt: Date.now() });
+  store.bump(keyOf(it.name), it.name, +1);
+  pending.set(id, setTimeout(() => { pending.delete(id); store.remove(id); }, CHECK_MS));
+}
+$('#checkAll').addEventListener('click', () => {
+  const ids = Object.keys(items).filter(id => !items[id].checked);
+  if (!ids.length) return;
+  if (navigator.vibrate) try { navigator.vibrate([15, 40, 15]); } catch (e) {}
+  ids.forEach(mark);
+  const all = ($('#snack').classList.contains('on') ? snackIds : []).concat(ids);
+  toast(ids.length === 1 ? items[ids[0]].name + ' afgevinkt' : 'Alles afgevinkt (' + ids.length + ' producten)', 'Ongedaan maken', () => undo(all));
+  snackIds = all;
+  clearTimeout(snackTimer); snackTimer = setTimeout(hideSnack, CHECK_MS + 400);
+});
+function check(id) {
+  const it = items[id]; if (!it) return;
+  if (it.checked) { undo([id]); return; }
+  if (navigator.vibrate) try { navigator.vibrate(15); } catch (e) {}
+  mark(id);
+  const ids = $('#snack').classList.contains('on') && snackIds.length ? snackIds.concat(id) : [id];
+  const msg = ids.length === 1 ? it.name + ' afgevinkt' : ids.length + ' producten afgevinkt';
+  toast(msg, 'Ongedaan maken', () => undo(ids));
+  snackIds = ids;
+  clearTimeout(snackTimer); snackTimer = setTimeout(hideSnack, CHECK_MS + 400);
+}
+
+function undo(ids) {
+  for (const id of ids) {
+    const it = items[id];
+    clearTimeout(pending.get(id)); pending.delete(id);
+    if (it && it.checked) { store.update(id, { checked: false, checkedAt: null }); store.bump(keyOf(it.name), it.name, -1); }
+    else if (!it && store.mode) { /* al verwijderd */ }
+  }
+  hideSnack();
+}
+
+// Producten die op een ander toestel afgevinkt werden en blijven hangen, opruimen.
+function sweep() {
+  const now = Date.now();
+  for (const id in items) { const it = items[id]; if (it.checked && !pending.has(id) && now - (it.checkedAt || 0) > CHECK_MS + 2500) store.remove(id); }
+}
+
+/* ---------- Suggesties tijdens typen ---------- */
+const inp = $('#inp'), sug = $('#sug');
+function showSug() {
+  const q = norm(parse(inp.value).name || '');
+  if (!q) { sug.classList.remove('on'); return; }
+  const act = activeKeys();
+  const m = Object.entries(hist).filter(([k, h]) => h && !act.has(k) && norm(h.name).split(' ').some((w, i, a) => a.slice(i).join(' ').startsWith(q)) && norm(h.name) !== q)
+    .sort((a, b) => (b[1].count || 0) - (a[1].count || 0)).slice(0, 5);
+  sug.innerHTML = m.map(([k, h]) => '<button type="button" data-k="' + esc(k) + '">' + esc(h.name) + (h.count ? '<span>' + h.count + '× gekocht</span>' : '') + '</button>').join('');
+  sug.classList.toggle('on', m.length > 0);
+}
+inp.addEventListener('input', showSug);
+inp.addEventListener('blur', () => setTimeout(() => sug.classList.remove('on'), 150));
+sug.addEventListener('pointerdown', e => e.preventDefault());
+sug.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const h = hist[b.dataset.k]; if (!h) return;
+  addItem(h.name, parse(inp.value).qty);
+  inp.value = ''; sug.classList.remove('on'); inp.focus();
+});
+$('#addForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const p = parse(inp.value);
+  if (!p.name) return;
+  addItem(p.name, p.qty);
+  inp.value = ''; sug.classList.remove('on');
+});
+
+$('#chips').addEventListener('click', e => {
+  const c = e.target.closest('.chip'); if (!c) return;
+  const h = hist[c.dataset.k]; if (!h) return;
+  c.classList.add('pop');
+  setTimeout(() => addItem(h.name, 1), 160);
+});
+
+list.addEventListener('click', e => {
+  const li = e.target.closest('.it'); if (!li) return;
+  const id = li.dataset.id, it = items[id];
+  if (e.target.closest('.rm')) {
+    if (!it || it.checked) return;
+    const copy = { ...it }; store.remove(id);
+    toast(copy.name + ' geschrapt', 'Ongedaan maken', () => store.add(id, copy));
+    return;
+  }
+  const st = e.target.closest('.mn,.pl');
+  if (st) { if (it && !it.checked) store.update(id, { qty: Math.max(1, Math.min(99, (it.qty || 1) + (st.classList.contains('pl') ? 1 : -1))) }); return; }
+  if (e.target.closest('.chk')) check(li.dataset.id);
+  else if (e.target.closest('.body')) openEdit(li.dataset.id);
+});
+$('#snackBtn').addEventListener('click', () => { const a = snackAct; hideSnack(); if (a) a(); });
+
+/* ---------- Bladen (sheets) ---------- */
+let openSheet = null;
+function show(el) { openSheet = el; $('#scrim').classList.add('on'); el.classList.add('on'); }
+function hide() { if (!openSheet) return; openSheet.classList.remove('on'); $('#scrim').classList.remove('on'); openSheet = null; }
+$('#scrim').addEventListener('click', hide);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') hide(); });
+
+let editId = null, eq = 1;
+function openEdit(id) {
+  const it = items[id]; if (!it) return;
+  editId = id; eq = it.qty || 1;
+  $('#eName').value = it.name; $('#eNote').value = it.note || ''; $('#eQty').textContent = eq;
+  show($('#editSheet'));
+}
+$('#eMin').addEventListener('click', () => { eq = Math.max(1, eq - 1); $('#eQty').textContent = eq; });
+$('#ePlus').addEventListener('click', () => { eq = Math.min(99, eq + 1); $('#eQty').textContent = eq; });
+$('#eSave').addEventListener('click', () => {
+  if (editId && items[editId]) {
+    const name = cap($('#eName').value.trim()) || items[editId].name;
+    store.update(editId, { name, qty: eq, note: $('#eNote').value.trim() });
+    store.touch(keyOf(name), name);
+  }
+  hide();
+});
+$('#eDel').addEventListener('click', () => {
+  const it = items[editId]; if (!it) return hide();
+  const copy = { ...it }, id = editId;
+  store.remove(id); hide();
+  toast(copy.name + ' verwijderd', 'Ongedaan maken', () => store.add(id, copy));
+});
+[$('#eName'), $('#eNote')].forEach(i => i.addEventListener('keydown', e => { if (e.key === 'Enter') $('#eSave').click(); }));
+
+function shareLink() { return location.origin + location.pathname + '?g=' + code; }
+function renderHist() {
+  const all = Object.entries(hist).filter(([k, h]) => h && h.count > 0).sort((a, b) => b[1].count - a[1].count);
+  $('#hEmpty').hidden = all.length > 0;
+  $('#hList').innerHTML = all.map(([k, h]) => '<li><span>' + esc(h.name) + '</span><em>' + h.count + '×</em><button data-k="' + esc(k) + '" aria-label="Verwijder ' + esc(h.name) + ' uit vaak gekocht">×</button></li>').join('');
+}
+function renderStatus() {
+  const demo = store.mode === 'demo';
+  $('#sDot').classList.toggle('on', !demo && online);
+  $('#sTxt').innerHTML = demo
+    ? '<b>Demo-modus</b><br><span class="mini">Voorbeeldgegevens, alleen op dit toestel. Vul config.js in om te delen.</span>'
+    : online ? '<b>Gesynchroniseerd</b><br><span class="mini">Wijzigingen zijn meteen zichtbaar voor het hele gezin.</span>'
+             : '<b>Offline</b><br><span class="mini">Wijzigingen worden verstuurd zodra er weer verbinding is.</span>';
+}
+$('#openSet').addEventListener('click', () => { $('#sCode').textContent = code; renderStatus(); renderHist(); clearArm(); show($('#setSheet')); });
+$('#sClose').addEventListener('click', hide);
+$('#hList').addEventListener('click', e => { const b = e.target.closest('button'); if (b) store.forget(b.dataset.k); });
+$('#sShare').addEventListener('click', async () => {
+  const url = shareLink();
+  try { if (navigator.share) { await navigator.share({ title: 'Onze boodschappenlijst', text: 'Open onze gedeelde boodschappenlijst:', url }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+  try { await navigator.clipboard.writeText(url); toast('Link gekopieerd. Plak hem in jullie gezinschat.'); }
+  catch (e) { toast(url); }
+});
+$('#sJoin').addEventListener('click', () => {
+  const c = $('#sOther').value.trim().toUpperCase();
+  if (!/^[A-Z0-9]{6,20}$/.test(c)) { toast('Een code bestaat uit 6 tot 20 letters en cijfers.'); return; }
+  LS.set('bs-code', c); location.reload();
+});
+let armed = false;
+function clearArm() { armed = false; $('#sClear').textContent = 'Hele lijst leegmaken'; $('#sClear').style.color = ''; }
+$('#sClear').addEventListener('click', () => {
+  if (!armed) { armed = true; $('#sClear').textContent = 'Zeker? Tik nog eens'; $('#sClear').style.color = 'var(--bad)'; return; }
+  const n = Object.keys(items).length; store.clear(); clearArm(); hide(); toast(n + ' producten gewist');
+});
+
+/* ---------- Opstarten ---------- */
+async function boot() {
+  if (window.FIREBASE_CONFIG) {
+    try {
+      await loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js');
+      await loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js');
+      store = fbStore(code);
+    } catch (e) { store = null; }
+  }
+  if (!store) { store = localStore(); if (window.FIREBASE_CONFIG) toast('Kon Firebase niet laden. Je werkt nu enkel lokaal.'); }
+  const slow = setTimeout(() => { if (!loaded) $('#sub').textContent = 'Wachten op verbinding…'; }, 10000);
+  store.onConn(v => { online = v; if (openSheet === $('#setSheet')) renderStatus(); });
+  store.onHistory(v => { hist = v; renderChips(); });
+  store.onItems(v => { clearTimeout(slow); items = v; sweep(); render(); });
+  setInterval(sweep, 5000);
+}
+boot();
+
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) {}
+}
+}
+</script>
+</body>
+</html>
