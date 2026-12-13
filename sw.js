@@ -1,6 +1,6 @@
 // Service worker: zorgt dat de app snel opent en installeerbaar is op Android.
 // Verhoog VERSION na elke aanpassing, zodat toestellen de nieuwe versie ophalen.
-const VERSION = 'boodschappen-v6';
+const VERSION = 'boodschappen-v10';
 const SHELL = [
   './',
   './index.html',

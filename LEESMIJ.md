@@ -86,8 +86,9 @@ Klopt de koppeling, dan staat er in de instellingen een groen bolletje met **Ges
 - **Hoeveelheid:** pas die meteen aan met **−** en **+** naast elk product.
 - **Alles afvinken:** de knop boven de lijst vinkt alles in één keer af (handig na de winkel). Ook dat kun je ongedaan maken.
 - **Schrappen:** met het **kruisje** haal je een product van de lijst zonder het af te vinken. Het telt dan niet mee als aankoop.
+- **Misschien bijna op:** de app leert hoe vaak jullie elk product kopen. Is het weer ongeveer zo lang geleden, dan verschijnt het bovenaan met een knop **+ Lijst**. Er zijn telkens 3 producten zichtbaar; zijn het er meer, dan scroll je in het vak. Met het kruisje zeg je "niet nodig", en dan vraagt de app het later opnieuw. Dit werkt vanaf het moment dat een product minstens twee keer is afgevinkt.
 - **Vaak gekocht:** producten die je vaak afvinkt, verschijnen bovenaan als knoppen. Eén tik zet ze terug op de lijst. Tijdens het typen krijg je ook suggesties uit eerdere aankopen.
-- **Tabblad Alle producten:** hier staat alles wat ooit is ingevoerd, gesorteerd van meest naar minst gekocht. Tik op het bolletje om een product op de lijst te zetten, of tik nog eens om het er weer af te halen. Met het zoekveld vind je snel een product.
+- **Tabblad Alle producten:** hier staat alles wat ooit is ingevoerd, gesorteerd van meest naar minst gekocht. Tik op het bolletje om een product op de lijst te zetten, of tik nog eens om het er weer af te halen. Met het zoekveld vind je snel een product, en met het kruisje verwijder je een product uit deze lijst.
 - **Afvinken:** tik op het rondje. Het product wordt doorstreept en verdwijnt na een paar seconden. Tik je per ongeluk, dan zet **Ongedaan maken** het terug.
 - **Aanpassen:** tik op de naam van een product om de hoeveelheid of een notitie te wijzigen (bv. "halfvolle"), of om het te verwijderen.
 - **Instellingen (tandwiel):** link delen, de lijst *Vaak gekocht* opschonen of de hele lijst leegmaken.
